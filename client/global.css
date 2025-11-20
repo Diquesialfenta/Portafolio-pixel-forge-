@@ -1,0 +1,154 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 230 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 12%;
+
+    --primary: 265 89% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 97%;
+    --secondary-foreground: 230 25% 12%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 225 15% 45%;
+
+    --accent: 198 93% 60%;
+    --accent-foreground: 230 25% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 16% 90%;
+    --input: 220 16% 90%;
+    --ring: 265 89% 60%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 210 20% 98%;
+    --sidebar-foreground: 230 25% 12%;
+    --sidebar-primary: 265 89% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 198 93% 60%;
+    --sidebar-accent-foreground: 230 25% 12%;
+    --sidebar-border: 220 16% 90%;
+    --sidebar-ring: 265 89% 60%;
+  }
+
+  .dark {
+    --background: 230 20% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 20% 7.5%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 20% 7.5%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 265 89% 65%;
+    --primary-foreground: 230 25% 12%;
+
+    --secondary: 230 18% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 18% 12%;
+    --muted-foreground: 220 12% 70%;
+
+    --accent: 198 93% 60%;
+    --accent-foreground: 230 25% 12%;
+
+    --destructive: 0 62% 32%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 18% 15%;
+    --input: 230 18% 15%;
+    --ring: 265 89% 65%;
+
+    --sidebar-background: 230 18% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 265 89% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 198 93% 60%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 18% 14%;
+    --sidebar-ring: 265 89% 65%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; }
+  ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+
+  /* subtle bobbing animation for featured cards */
+  @keyframes bob { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
+  .animate-bob { animation: bob 6s ease-in-out infinite; }
+
+  /* floating animation */
+  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-float-delayed { animation: float 6s ease-in-out infinite; animation-delay: 2s; }
+
+  /* gradient animation */
+  @keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  .animate-gradient { animation: gradient 8s ease infinite; background-size: 200% 100%; }
+
+  /* pulse scale animation */
+  @keyframes pulse-scale { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.05); opacity: 0.8; } }
+  .animate-pulse-scale { animation: pulse-scale 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+  /* shimmer animation */
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .animate-shimmer { animation: shimmer 2s infinite; }
+
+  /* glow animation */
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(var(--primary), 0.3); } 50% { box-shadow: 0 0 40px rgba(var(--primary), 0.5); } }
+  .animate-glow { animation: glow 3s ease-in-out infinite; }
+
+  /* smooth hover transforms */
+  .will-change-transform { will-change: transform; }
+  .btn-float-hover { transition: transform 200ms cubic-bezier(.2,.9,.3,1); }
+
+  /* shine effect */
+  @keyframes shine { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .animate-shine { animation: shine 2s infinite; }
+
+  /* button glow on hover */
+  button.bg-gradient-to-r:hover {
+    @apply shadow-xl shadow-primary/40 transition-shadow duration-300;
+  }
+
+  /* glassmorphism support */
+  .glassmorphism {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .glassmorphism:hover {
+    @apply border-primary/50 bg-white/15;
+  }
+
+  /* smooth scrolling */
+  @supports (scroll-behavior: smooth) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
